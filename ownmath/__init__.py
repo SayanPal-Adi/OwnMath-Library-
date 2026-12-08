@@ -6,6 +6,9 @@ from .number_theory import factorial, is_prime, gcd, lcm
 from .rounding import absolute, floor, ceiling, round_number
 from .logarithms import logarithm
 from .trigonometry import (
+    PI,
+    HALF_PI,
+    TAU,
     sin,
     cos,
     tan,
