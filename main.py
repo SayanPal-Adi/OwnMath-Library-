@@ -1,11 +1,25 @@
-"""Quick demonstration of OwnMath."""
 import ownmath
 
-print("OwnMath demonstration")
+print("OWNMATH TEST")
+
 print("Addition:", ownmath.add(10, 20))
-print("Square root:", ownmath.sqrt(25))
+print("Subtraction:", ownmath.subtract(20, 10))
+print("Multiplication:", ownmath.mul(5, 4))
+print("Division:", ownmath.div(20, 4))
+
+print("Square:", ownmath.square(5))
+print("Cube:", ownmath.cube(3))
+print("Square Root:", ownmath.sqrt(25))
+
 print("Factorial:", ownmath.factorial(5))
-print("Is 17 prime?", ownmath.is_prime(17))
+print("Prime:", ownmath.is_prime(17))
+
 print("GCD:", ownmath.gcd(12, 18))
 print("LCM:", ownmath.lcm(12, 18))
-print("log base 2 of 10:", ownmath.logarithm(10, 2))
+
+print("Absolute:", ownmath.absolute(-25))
+print("Logarithm:", ownmath.logarithm(10, 2))
+
+print("Floor:", ownmath.floor(-3.7))
+print("Ceiling:", ownmath.ceiling(-3.7))
+print("Round:", ownmath.round_number(3.7))
