@@ -23,3 +23,11 @@ print("Logarithm:", ownmath.logarithm(10, 2))
 print("Floor:", ownmath.floor(-3.7))
 print("Ceiling:", ownmath.ceiling(-3.7))
 print("Round:", ownmath.round_number(3.7))
+
+print("Sine:", ownmath.sin(ownmath.PI / 2))
+print("Cosine:", ownmath.cos(ownmath.PI / 2))
+print("Tangent:", ownmath.tan(ownmath.PI / 4))
+
+print("Inverse Sine:", ownmath.asin(1))
+print("Inverse Cosine:", ownmath.acos(1))
+print("Inverse Tangent:", ownmath.atan(1))
