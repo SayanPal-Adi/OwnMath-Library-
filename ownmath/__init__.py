@@ -5,6 +5,14 @@ from .algebra import square, cube, sqrt
 from .number_theory import factorial, is_prime, gcd, lcm
 from .rounding import absolute, floor, ceiling, round_number
 from .logarithms import logarithm
+from .trigonometry import (
+    sin,
+    cos,
+    tan,
+    asin,
+    acos,
+    atan
+)
 
 __version__ = "1.0.0"
 
