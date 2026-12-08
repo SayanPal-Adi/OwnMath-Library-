@@ -1,0 +1,17 @@
+"""OwnMath: a pure-Python mathematics library."""
+
+from .arithmetic import add, subtract, mul, div, pow, mod, floor_div
+from .algebra import square, cube, sqrt
+from .number_theory import factorial, is_prime, gcd, lcm
+from .rounding import absolute, floor, ceiling, round_number
+from .logarithms import logarithm
+
+__version__ = "1.0.0"
+
+__all__ = [
+    "add", "subtract", "mul", "div", "pow", "mod", "floor_div",
+    "square", "cube", "sqrt",
+    "factorial", "is_prime", "gcd", "lcm",
+    "absolute", "floor", "ceiling", "round_number",
+    "logarithm",
+]
