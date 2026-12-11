@@ -64,28 +64,29 @@ def test_floor():
     assert ownmath.floor(-3.7) == -4
     assert ownmath.floor(3.7) == 3
     assert ownmath.floor(0) == 0
-
-def test_all():
-    test_add()
-    test_subtract()
-    test_mul()
-    test_div()
-    test_pow()
-    test_mod()
-    test_floor_div()
-    test_square()
-    test_cube()
-    test_sqrt()
-    test_factorial()
-    test_is_prime()
-    test_gcd()
-    test_lcm()
-    test_absolute()
-    test_floor()
-    test_ceiling()
-    test_round_number()
-    test_logarithm()
-    test_errors()
+def test_ceiling():
+    assert ownmath.ceiling(-3.7) == -3
+    assert ownmath.ceiling(3.7) == 4
+    assert ownmath.ceiling(0) == 0
+def test_round_number():
+    assert ownmath.round_number(2.5) == 3
+    assert ownmath.round_number(-2.5) == -3
+    assert ownmath.round_number(0) == 0
+def test_logarithm():
+    assert ownmath.logarithm(8, 2) == 3
+    assert ownmath.logarithm(10, 2) == 3.3219280949
+    assert ownmath.logarithm(0.25, 2) == -2
+    assert ownmath.logarithm(8, 0.5) == -3
+def test_errors():
+    import pytest
+    with pytest.raises(ZeroDivisionError):
+        ownmath.div(1, 0)
+    with pytest.raises(ValueError):
+        ownmath.sqrt(-1)
+    with pytest.raises(ValueError):
+        ownmath.factorial(-1)
+    with pytest.raises(ValueError):
+        ownmath.logarithm(10, 1)
 
 if __name__ == "__main__":
     test_all()
