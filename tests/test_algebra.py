@@ -16,7 +16,76 @@ def test_div():
     assert ownmath.div(8, 2) == 4
     assert ownmath.div(-6, 3) == -2
     assert ownmath.div(0, 5) == 0
+def test_pow():
+    assert ownmath.pow(2, 3) == 8
+    assert ownmath.pow(5, 0) == 1
+    assert ownmath.pow(-2, 3) == -8
+def test_mod():
+    assert ownmath.mod(8, 3) == 2
+    assert ownmath.mod(10, 5) == 0
+    assert ownmath.mod(-7, 3) == 2
+def test_floor_div():
+    assert ownmath.floor_div(8, 3) == 2
+    assert ownmath.floor_div(-7, 3) == -3
+    assert ownmath.floor_div(10, 5) == 2
+def test_square():
+    assert ownmath.square(4) == 16
+    assert ownmath.square(-3) == 9
+    assert ownmath.square(0) == 0
+def test_cube():
+    assert ownmath.cube(3) == 27
+    assert ownmath.cube(-2) == -8
+    assert ownmath.cube(0) == 0
+def test_sqrt():
+    assert ownmath.sqrt(25) == 5
+    assert ownmath.sqrt(0.25) == 0.5
+    assert ownmath.sqrt(0) == 0
+def test_factorial():
+    assert ownmath.factorial(5) == 120
+    assert ownmath.factorial(0) == 1
+    assert ownmath.factorial(1) == 1
+def test_is_prime():
+    assert ownmath.is_prime(17) is True
+    assert ownmath.is_prime(1) is False
+    assert ownmath.is_prime(2) is True
+def test_gcd():
+    assert ownmath.gcd(12, 18) == 6
+    assert ownmath.gcd(-12, 18) == 6
+    assert ownmath.gcd(0, 5) == 5
+def test_lcm():
+    assert ownmath.lcm(12, 18) == 36
+    assert ownmath.lcm(-12, 18) == 36
+    assert ownmath.lcm(0, 5) == 0
+def test_absolute():
+    assert ownmath.absolute(-5) == 5
+    assert ownmath.absolute(5) == 5
+    assert ownmath.absolute(0) == 0
+def test_floor():
+    assert ownmath.floor(-3.7) == -4
+    assert ownmath.floor(3.7) == 3
+    assert ownmath.floor(0) == 0
 
+def test_all():
+    test_add()
+    test_subtract()
+    test_mul()
+    test_div()
+    test_pow()
+    test_mod()
+    test_floor_div()
+    test_square()
+    test_cube()
+    test_sqrt()
+    test_factorial()
+    test_is_prime()
+    test_gcd()
+    test_lcm()
+    test_absolute()
+    test_floor()
+    test_ceiling()
+    test_round_number()
+    test_logarithm()
+    test_errors()
 
 if __name__ == "__main__":
     test_all()
