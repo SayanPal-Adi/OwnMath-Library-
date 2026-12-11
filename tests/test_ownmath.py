@@ -52,5 +52,12 @@ class TestOwnMath(unittest.TestCase):
             ownmath.logarithm(10, 1)
 
 
+def test_package_exports_functions():
+    assert ownmath.add(2, 3) == 5
+    assert ownmath.sqrt(16) == 4
+    assert ownmath.factorial(5) == 120
+    assert ownmath.logarithm(8, 2) == 3
+
+
 if __name__ == "__main__":
     unittest.main()
