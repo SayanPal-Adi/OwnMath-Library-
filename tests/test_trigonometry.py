@@ -1,43 +1,53 @@
+import pytest
 
-import unittest
-
-from ownmath.trigonometry import (
-    sin, cos, tan, asin, acos, atan, PI
-)
+from ownmath.trigonometry import PI, acos, asin, atan, cos, sin, tan
 
 
-class TestTrigonometry(unittest.TestCase):
-
-    def test_sin(self):
-        self.assertAlmostEqual(sin(0), 0, places=10)
-        self.assertAlmostEqual(sin(PI / 2), 1, places=10)
-        self.assertAlmostEqual(sin(PI), 0, places=10)
-
-    def test_cos(self):
-        self.assertAlmostEqual(cos(0), 1, places=10)
-        self.assertAlmostEqual(cos(PI / 2), 0, places=10)
-        self.assertAlmostEqual(cos(PI), -1, places=10)
-
-    def test_tan(self):
-        self.assertAlmostEqual(tan(0), 0, places=10)
-        self.assertAlmostEqual(tan(PI / 4), 1, places=10)
-
-    def test_inverse_trigonometry(self):
-        self.assertAlmostEqual(asin(1), PI / 2, places=10)
-        self.assertAlmostEqual(acos(1), 0, places=10)
-        self.assertAlmostEqual(atan(1), PI / 4, places=10)
-
-    def test_domain_errors(self):
-        with self.assertRaises(ValueError):
-            asin(2)
-
-        with self.assertRaises(ValueError):
-            acos(-2)
-
-    def test_tangent_undefined(self):
-        with self.assertRaises(ValueError):
-            tan(PI / 2)
+def test_sin():
+    assert sin(0) == pytest.approx(0, abs=1e-10)
+    assert sin(PI / 2) == pytest.approx(1, abs=1e-10)
+    assert sin(PI) == pytest.approx(0, abs=1e-10)
 
 
-if __name__ == "__main__":
-    unittest.main()
+def test_cos():
+    assert cos(0) == pytest.approx(1, abs=1e-10)
+    assert cos(PI / 2) == pytest.approx(0, abs=1e-10)
+    assert cos(PI) == pytest.approx(-1, abs=1e-10)
+
+
+def test_tan():
+    assert tan(0) == pytest.approx(0, abs=1e-10)
+    assert tan(PI / 4) == pytest.approx(1, abs=1e-10)
+
+
+def test_asin():
+    assert asin(0) == pytest.approx(0, abs=1e-10)
+    assert asin(1) == pytest.approx(PI / 2, abs=1e-10)
+    assert asin(-1) == pytest.approx(-PI / 2, abs=1e-10)
+
+
+def test_acos():
+    assert acos(1) == pytest.approx(0, abs=1e-10)
+    assert acos(0) == pytest.approx(PI / 2, abs=1e-10)
+
+
+def test_atan():
+    assert atan(0) == pytest.approx(0, abs=1e-10)
+    assert atan(1) == pytest.approx(PI / 4, abs=1e-10)
+
+
+@pytest.mark.parametrize("function", [asin, acos])
+def test_inverse_trigonometry_rejects_out_of_range_input(function):
+    with pytest.raises(ValueError):
+        function(2)
+
+
+def test_tangent_rejects_undefined_angle():
+    with pytest.raises(ValueError):
+        tan(PI / 2)
+
+
+@pytest.mark.parametrize("function", [sin, cos, tan, asin, acos, atan])
+def test_trigonometry_rejects_non_real_inputs(function):
+    with pytest.raises(TypeError):
+        function("1")
