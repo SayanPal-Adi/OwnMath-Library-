@@ -12,7 +12,6 @@ def test_discriminant_rejects_zero_leading_coefficient():
     with pytest.raises(ValueError, match="a must be non-zero"):
         discriminant(0, 2, 1)
 
-
 def test_solve_quadratic_with_two_real_roots():
     roots = solve_quadratic(1, -5, 6)
     assert roots == pytest.approx((3, 2))
