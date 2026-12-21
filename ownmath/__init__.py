@@ -16,6 +16,7 @@ from .trigonometry import (
     acos,
     atan
 )
+from .quadratic import discriminant, solve_quadratic
 
 __version__ = "1.0.0"
 
@@ -25,4 +26,5 @@ __all__ = [
     "factorial", "is_prime", "gcd", "lcm",
     "absolute", "floor", "ceiling", "round_number",
     "logarithm",
+    "discriminant", "solve_quadratic"
 ]
