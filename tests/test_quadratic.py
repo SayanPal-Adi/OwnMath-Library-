@@ -8,7 +8,6 @@ def test_discriminant():
     assert discriminant(1, 2, 1) == 0
     assert discriminant(1, 0, 1) == -4
 
-
 def test_discriminant_rejects_zero_leading_coefficient():
     with pytest.raises(ValueError, match="a must be non-zero"):
         discriminant(0, 2, 1)
