@@ -27,6 +27,7 @@ def test_algebra_functions():
     assert ownmath.cube(3) == 27
     assert ownmath.sqrt(25) == pytest.approx(5)
     assert ownmath.sqrt(0.25) == pytest.approx(0.5)
+    assert ownmath.linear_solve(2, -8) == 4
 
 
 def test_algebra_errors():
