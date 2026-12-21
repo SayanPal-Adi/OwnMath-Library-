@@ -7,7 +7,7 @@ conditionals rather than third-party mathematics libraries.
 ## Features
 
 - Arithmetic: add, subtract, multiply, divide, power, modulo and floor division
-- Algebra: square, cube and square root
+- Algebra: square, cube, square root, linear equations and quadratic equations
 - Number theory: factorial, prime checking, GCD and LCM
 - Rounding: absolute value, floor, ceiling and rounding
 - Logarithms: approximate logarithms using binary search
