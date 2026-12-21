@@ -1,6 +1,6 @@
 import pytest
 
-from ownmath.algebra import cube, square, sqrt
+from ownmath.algebra import cube, linear_solve, square, sqrt
 
 
 def test_square():
@@ -29,3 +29,17 @@ def test_sqrt_rejects_negative_input():
 def test_sqrt_rejects_non_positive_tolerance():
     with pytest.raises(ValueError, match="tolerance"):
         sqrt(4, tolerance=0)
+
+
+def test_linear_solve():
+    assert linear_solve(2, -8) == 4
+    assert linear_solve(-3, 6) == 2
+
+
+def test_linear_solve_with_infinite_solutions():
+    assert linear_solve(0, 0) is None
+
+
+def test_linear_solve_with_no_solution():
+    with pytest.raises(ValueError, match="no solution"):
+        linear_solve(0, 5)
