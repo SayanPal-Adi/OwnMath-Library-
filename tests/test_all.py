@@ -2,7 +2,6 @@ import pytest
 
 import ownmath
 
-
 def test_arithmetic_functions():
     assert ownmath.add(10, 20) == 30
     assert ownmath.subtract(20, 10) == 10
