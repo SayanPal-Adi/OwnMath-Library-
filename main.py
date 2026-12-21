@@ -31,3 +31,5 @@ print("Tangent:", ownmath.tan(ownmath.PI / 4))
 print("Inverse Sine:", ownmath.asin(1))
 print("Inverse Cosine:", ownmath.acos(1))
 print("Inverse Tangent:", ownmath.atan(1))
+
+print("Linear Solution:", ownmath.linear_solve(2, -8))
