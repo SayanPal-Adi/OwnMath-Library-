@@ -26,3 +26,16 @@ def sqrt(x, tolerance=1e-12):
         if absolute(next_guess - guess) <= tolerance:
             return next_guess
         guess = next_guess
+
+
+def linear_solve(a, b):
+    """Solve a*x + b = 0.
+
+    Return the unique solution, ``None`` for infinitely many solutions,
+    or raise ``ValueError`` when no solution exists.
+    """
+    if a != 0:
+        return -b / a
+    if b == 0:
+        return None
+    raise ValueError("Linear equation has no solution")
