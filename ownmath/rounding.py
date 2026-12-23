@@ -1,5 +1,7 @@
 """Absolute-value and integer-rounding operations."""
 
+# Rounding halfway values away from zero keeps negative values symmetric.
+
 
 def absolute(x):
     return -x if x < 0 else x
