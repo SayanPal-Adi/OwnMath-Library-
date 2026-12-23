@@ -1,3 +1,5 @@
+"""Tests for algebraic operations and linear equations."""
+
 import pytest
 
 from ownmath.algebra import cube, linear_solve, square, sqrt
