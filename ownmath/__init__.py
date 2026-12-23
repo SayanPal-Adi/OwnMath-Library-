@@ -1,5 +1,7 @@
 """OwnMath: a pure-Python mathematics library."""
 
+# Re-export the implementation modules as a small public package API.
+
 from .arithmetic import add, subtract, mul, div, pow, mod, floor_div
 from .algebra import square, cube, sqrt, linear_solve
 from .number_theory import factorial, is_prime, gcd, lcm
