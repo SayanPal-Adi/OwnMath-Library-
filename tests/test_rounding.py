@@ -1,3 +1,5 @@
+"""Tests for absolute values, floor, ceiling, and rounding."""
+
 from ownmath.rounding import absolute, ceiling, floor, round_number
 
 
