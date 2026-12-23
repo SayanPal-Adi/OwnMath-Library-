@@ -1,3 +1,5 @@
+"""Tests for logarithmic approximations and invalid inputs."""
+
 import pytest
 
 from ownmath.logarithms import logarithm
