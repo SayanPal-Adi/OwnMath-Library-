@@ -1,5 +1,7 @@
 """Basic arithmetic operations implemented with Python operators."""
 
+# Each operation validates only the division cases that require a denominator.
+
 
 def add(x, y):
     return x + y
