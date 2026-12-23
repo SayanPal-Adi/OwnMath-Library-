@@ -1,3 +1,5 @@
+"""Tests for basic arithmetic operations and division edge cases."""
+
 import pytest
 
 from ownmath.arithmetic import add, div, floor_div, mod, mul, pow, subtract
