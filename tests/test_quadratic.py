@@ -1,3 +1,5 @@
+"""Tests for quadratic discriminants and real-root solutions."""
+
 import pytest
 
 from ownmath.quadratic import discriminant, solve_quadratic
