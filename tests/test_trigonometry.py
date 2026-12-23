@@ -1,3 +1,5 @@
+"""Tests for trigonometric functions and inverse trigonometric functions."""
+
 import pytest
 
 from ownmath.trigonometry import PI, acos, asin, atan, cos, sin, tan
