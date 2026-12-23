@@ -1,3 +1,5 @@
+"""End-to-end tests covering every exported OwnMath feature."""
+
 import pytest
 
 import ownmath
