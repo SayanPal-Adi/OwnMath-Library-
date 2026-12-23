@@ -1,5 +1,7 @@
 """Elementary algebraic operations."""
 
+# Newton's method is used for square roots; linear equations are solved directly.
+
 from .rounding import absolute
 
 
