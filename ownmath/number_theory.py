@@ -1,5 +1,7 @@
 """Integer number-theory functions."""
 
+# Integer-valued floats are accepted for convenience, then converted explicitly.
+
 
 def _is_integer(value):
     return isinstance(value, int) or (
