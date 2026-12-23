@@ -1,5 +1,7 @@
 """Logarithms approximated using binary search and exponentiation."""
 
+# Normalize edge cases and bases before approximating the logarithmic value.
+
 
 def logarithm(x, base, iterations=60):
     """
