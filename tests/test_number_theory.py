@@ -1,3 +1,5 @@
+"""Tests for factorial, prime, GCD, and LCM operations."""
+
 import pytest
 
 from ownmath.number_theory import factorial, gcd, is_prime, lcm
