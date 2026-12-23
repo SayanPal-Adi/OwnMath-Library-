@@ -1,3 +1,5 @@
+"""Integration tests for the public OwnMath package API."""
+
 import unittest
 import ownmath
 
