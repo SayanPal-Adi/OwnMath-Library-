@@ -17,6 +17,7 @@ def solve_quadratic(a, b, c):
     if value < 0:
         raise ValueError("Quadratic equation has no real roots")
 
+    # The discriminant is checked before the square root is evaluated.
     square_root = sqrt(value)
     denominator = 2 * a
 
