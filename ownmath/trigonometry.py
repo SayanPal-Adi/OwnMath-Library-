@@ -1,4 +1,3 @@
-
 """
 OwnMath - Trigonometry Module
 
@@ -182,3 +181,5 @@ def atan(x):
             high = mid
 
     return sign * ((low + high) / 2)
+
+# Validate and normalize numerical inputs before any trigonometric calculation.
