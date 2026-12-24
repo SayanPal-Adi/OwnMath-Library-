@@ -1,34 +1,28 @@
 
 """
-OwnMath - Custom Exception Handling
+OwnMath - Centralised Exception Handler
 """
 
 
-class OwnMathError(Exception):
-    """Base exception for OwnMath."""
-    pass
+def handle_exception(func, *args, **kwargs):
+    """
+    Execute a function and handle common exceptions.
+    """
 
+    try:
+        return func(*args, **kwargs)
 
-class DivisionByZeroError(OwnMathError):
-    """Raised when division by zero is attempted."""
-    pass
+    except ZeroDivisionError as error:
+        return f"Division Error: {error}"
 
+    except TypeError as error:
+        return f"Type Error: {error}"
 
-class NegativeSquareRootError(OwnMathError):
-    """Raised when square root of a negative number is attempted."""
-    pass
+    except ValueError as error:
+        return f"Value Error: {error}"
 
+    except OverflowError as error:
+        return f"Overflow Error: {error}"
 
-class InvalidInputError(OwnMathError):
-    """Raised when an invalid input is provided."""
-    pass
-
-
-class MathematicalDomainError(OwnMathError):
-    """Raised when an operation is outside its mathematical domain."""
-    pass
-
-
-class MathematicalOverflowError(OwnMathError):
-    """Raised when a mathematical result exceeds supported limits."""
-    pass
+    except Exception as error:
+        return f"Unexpected Error: {error}"
