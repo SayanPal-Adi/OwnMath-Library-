@@ -1,124 +1,171 @@
-"""Command-line demonstration for the OwnMath public API."""
+"""Simple test runner for the OwnMath public API."""
 
 from __future__ import annotations
 
-import argparse
-from collections.abc import Sequence
+from collections.abc import Callable
 
 import ownmath
 
 
-BANNER = "OwnMath Library"
+TestFunction = Callable[[], object]
 
 
-def format_value(value: object) -> str:
-    """Format demonstration values in a readable and consistent form."""
+def test_add() -> object:
+    return ownmath.add(10, 20)
+
+
+def test_subtract() -> object:
+    return ownmath.subtract(20, 10)
+
+
+def test_multiply() -> object:
+    return ownmath.mul(5, 4)
+
+
+def test_divide() -> object:
+    return ownmath.div(20, 4)
+
+
+def test_square() -> object:
+    return ownmath.square(5)
+
+
+def test_cube() -> object:
+    return ownmath.cube(3)
+
+
+def test_square_root() -> object:
+    return ownmath.sqrt(25)
+
+
+def test_factorial() -> object:
+    return ownmath.factorial(5)
+
+
+def test_is_prime() -> object:
+    return ownmath.is_prime(17)
+
+
+def test_gcd() -> object:
+    return ownmath.gcd(12, 18)
+
+
+def test_lcm() -> object:
+    return ownmath.lcm(12, 18)
+
+
+def test_absolute() -> object:
+    return ownmath.absolute(-25)
+
+
+def test_logarithm() -> object:
+    return ownmath.logarithm(10, 2)
+
+
+def test_floor() -> object:
+    return ownmath.floor(-3.7)
+
+
+def test_ceiling() -> object:
+    return ownmath.ceiling(-3.7)
+
+
+def test_round_number() -> object:
+    return ownmath.round_number(3.7)
+
+
+def test_sine() -> object:
+    return ownmath.sin(ownmath.PI / 2)
+
+
+def test_cosine() -> object:
+    return ownmath.cos(ownmath.PI / 2)
+
+
+def test_tangent() -> object:
+    return ownmath.tan(ownmath.PI / 4)
+
+
+def test_inverse_sine() -> object:
+    return ownmath.asin(1)
+
+
+def test_inverse_cosine() -> object:
+    return ownmath.acos(1)
+
+
+def test_inverse_tangent() -> object:
+    return ownmath.atan(1)
+
+
+def test_linear_solve() -> object:
+    return ownmath.linear_solve(2, -8)
+
+
+def test_quadratic_discriminant() -> object:
+    return ownmath.discriminant(1, -5, 6)
+
+
+def test_quadratic_roots() -> object:
+    return ownmath.solve_quadratic(1, -5, 6)
+
+
+TESTS: tuple[tuple[str, TestFunction], ...] = (
+    ("Addition", test_add),
+    ("Subtraction", test_subtract),
+    ("Multiplication", test_multiply),
+    ("Division", test_divide),
+    ("Square", test_square),
+    ("Cube", test_cube),
+    ("Square root", test_square_root),
+    ("Factorial", test_factorial),
+    ("Prime check", test_is_prime),
+    ("GCD", test_gcd),
+    ("LCM", test_lcm),
+    ("Absolute value", test_absolute),
+    ("Logarithm", test_logarithm),
+    ("Floor", test_floor),
+    ("Ceiling", test_ceiling),
+    ("Round", test_round_number),
+    ("Sine", test_sine),
+    ("Cosine", test_cosine),
+    ("Tangent", test_tangent),
+    ("Inverse sine", test_inverse_sine),
+    ("Inverse cosine", test_inverse_cosine),
+    ("Inverse tangent", test_inverse_tangent),
+    ("Linear equation", test_linear_solve),
+    ("Quadratic discriminant", test_quadratic_discriminant),
+    ("Quadratic roots", test_quadratic_roots),
+)
+
+
+def format_result(value: object) -> str:
+    """Format floats cleanly while preserving text and tuples."""
     if isinstance(value, float):
-        if value == 0:
-            return "0"
-        if abs(value) >= 1_000_000 or abs(value) < 1e-6:
+        if abs(value) >= 1_000_000 or (0 < abs(value) < 1e-6):
             return f"{value:.6e}"
         return f"{value:.6f}".rstrip("0").rstrip(".")
     if isinstance(value, tuple):
-        return "(" + ", ".join(format_value(item) for item in value) + ")"
+        return "(" + ", ".join(format_result(item) for item in value) + ")"
     return str(value)
 
 
-def print_section(title: str) -> None:
-    """Print a section heading."""
-    print(f"\n{title}")
-    print("-" * len(title))
+def main() -> int:
+    """Run all OwnMath function tests and print their results."""
+    print("OWNMATH TEST")
 
+    failed = 0
+    for name, test in TESTS:
+        try:
+            result = test()
+        except Exception as error:
+            failed += 1
+            print(f"FAIL {name:<24} {type(error).__name__}: {error}")
+        else:
+            print(f"PASS {name:<24} {format_result(result)}")
 
-def print_result(label: str, value: object) -> None:
-    """Print one labeled result."""
-    print(f"  {label:<24} {format_value(value)}")
-
-
-def demonstrate_arithmetic() -> None:
-    print_section("Arithmetic")
-    print_result("Addition", ownmath.add(10, 20))
-    print_result("Subtraction", ownmath.subtract(20, 10))
-    print_result("Multiplication", ownmath.mul(5, 4))
-    print_result("Division", ownmath.div(20, 4))
-    print_result("Power", ownmath.pow(2, 10))
-    print_result("Modulo", ownmath.mod(10, 3))
-    print_result("Floor division", ownmath.floor_div(10, 3))
-
-
-def demonstrate_algebra() -> None:
-    print_section("Algebra")
-    print_result("Square", ownmath.square(5))
-    print_result("Cube", ownmath.cube(3))
-    print_result("Square root", ownmath.sqrt(25))
-    print_result("Linear solve (2x-8)", ownmath.linear_solve(2, -8))
-
-
-def demonstrate_number_theory() -> None:
-    print_section("Number Theory")
-    print_result("Factorial (5!)", ownmath.factorial(5))
-    print_result("Is 17 prime?", ownmath.is_prime(17))
-    print_result("GCD (12, 18)", ownmath.gcd(12, 18))
-    print_result("LCM (12, 18)", ownmath.lcm(12, 18))
-
-
-def demonstrate_rounding_and_logs() -> None:
-    print_section("Rounding and Logarithms")
-    print_result("Absolute", ownmath.absolute(-25))
-    print_result("Floor", ownmath.floor(-3.7))
-    print_result("Ceiling", ownmath.ceiling(-3.7))
-    print_result("Round", ownmath.round_number(3.7))
-    print_result("Log base 2 (8)", ownmath.logarithm(8, 2))
-
-
-def demonstrate_trigonometry() -> None:
-    print_section("Trigonometry (radians)")
-    print_result("Sine (π/2)", ownmath.sin(ownmath.PI / 2))
-    print_result("Cosine (π)", ownmath.cos(ownmath.PI))
-    print_result("Tangent (π/4)", ownmath.tan(ownmath.PI / 4))
-    print_result("Arcsine (1)", ownmath.asin(1))
-    print_result("Arccosine (1)", ownmath.acos(1))
-    print_result("Arctangent (1)", ownmath.atan(1))
-
-
-def demonstrate_quadratics() -> None:
-    print_section("Quadratic Equations")
-    print_result("Discriminant", ownmath.discriminant(1, -5, 6))
-    print_result("Roots of x²-5x+6", ownmath.solve_quadratic(1, -5, 6))
-
-
-def run_demo() -> None:
-    """Run every section of the public OwnMath demonstration."""
-    print(f"\n{BANNER} v{ownmath.__version__}")
-    demonstrate_arithmetic()
-    demonstrate_algebra()
-    demonstrate_number_theory()
-    demonstrate_rounding_and_logs()
-    demonstrate_trigonometry()
-    demonstrate_quadratics()
-    print()
-
-
-def build_parser() -> argparse.ArgumentParser:
-    """Create the command-line argument parser."""
-    parser = argparse.ArgumentParser(
-        prog="main.py",
-        description="Display examples from the OwnMath public API.",
-    )
-    parser.add_argument(
-        "--version",
-        action="version",
-        version=f"%(prog)s {ownmath.__version__}",
-    )
-    return parser
-
-
-def main(argv: Sequence[str] | None = None) -> int:
-    """Parse command-line arguments and run the demonstration."""
-    parser = build_parser()
-    parser.parse_args(argv)
-    run_demo()
-    return 0
+    print(f"\n{len(TESTS) - failed}/{len(TESTS)} tests passed")
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":
